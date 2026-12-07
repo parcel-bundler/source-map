@@ -11,6 +11,10 @@ jobs:
           # Windows
           - os: windows-latest
             target: x86_64-pc-windows-msvc
+          - os: windows-latest
+            target: i686-pc-windows-msvc
+          - os: windows-latest
+            target: aarch64-pc-windows-msvc
           # Mac OS
           - os: macos-latest
             target: x86_64-apple-darwin
@@ -48,7 +52,9 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: bindings-${{ matrix.target }}
-          path: parcel_sourcemap_node/artifacts/*.node
+          path: |
+            parcel_sourcemap_node/artifacts/*.node
+            parcel_sourcemap_node/artifacts/index.js
 
   build-apple-silicon:
     name: build-apple-silicon
@@ -83,7 +89,9 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: bindings-aarch64-apple-darwin
-          path: parcel_sourcemap_node/artifacts/*.node
+          path: |
+            parcel_sourcemap_node/artifacts/*.node
+            parcel_sourcemap_node/artifacts/index.js
 
   build-linux:
     strategy:
@@ -148,7 +156,9 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: bindings-${{ matrix.target }}
-          path: parcel_sourcemap_node/artifacts/*.node
+          path: |
+            parcel_sourcemap_node/artifacts/*.node
+            parcel_sourcemap_node/artifacts/index.js
 
   release:
     runs-on: ubuntu-latest

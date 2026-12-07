@@ -20,12 +20,20 @@ for (let artifact of artifacts) {
   }
 }
 
+// napi generates the same platform-switching loader in every build job, keep one copy of it.
+let loaders = globby.sync(path.join(ARTIFACTS_ROOT, '*/index.js'));
+if (!loaders.length) {
+  throw new Error('No index.js loader found!');
+}
+fs.moveSync(loaders[0], path.join(ARTIFACTS_ROOT, 'index.js'), { overwrite: true });
+console.log('Moved: index.js');
+
 console.log('Cleaning up artifacts folder...');
 
 let artifactsFolderContent = fs.readdirSync(ARTIFACTS_ROOT);
 for (let entry of artifactsFolderContent) {
   let fullPath = path.join(ARTIFACTS_ROOT, entry);
-  if (!fullPath.endsWith('.node')) {
+  if (!fullPath.endsWith('.node') && entry !== 'index.js') {
     fs.removeSync(fullPath);
     console.log('Removed:', fullPath);
   }
